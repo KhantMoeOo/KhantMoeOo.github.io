@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Khant Moe Oo — Senior Odoo developer in Bangkok. ERP builds, migrations and integrations across Odoo 15 to 19, plus Flutter mobile apps.">
+<meta property="og:title" content="Khant Moe Oo — Senior Odoo Developer">
+<meta property="og:description" content="ERP builds, migrations and integrations across Odoo 15 to 19, plus Flutter mobile apps.">
+<meta property="og:type" content="website">
+<title>Khant Moe Oo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#faf8fb;
+    --card:#ffffff;
+    --ink:#191621;
+    --body:#3d3947;
+    --muted:#6f6879;
+    --rule:#e4dfe8;
+    --rule-strong:#cfc7d5;
+    --accent:#6b3f63;
+    --accent-ink:#6b3f63;
+    --accent-wash:#f2ebf1;
+    --signal:#186b5d;
+    --signal-wash:#e6f2ef;
+    --shadow:0 1px 2px rgba(25,22,33,.05), 0 8px 24px -12px rgba(25,22,33,.18);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+    --maxw:78rem;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#151219;
+      --card:#1d1a24;
+      --ink:#f3eff5;
+      --body:#c6c0cd;
+      --muted:#8f8899;
+      --rule:#2c2733;
+      --rule-strong:#3d3648;
+      --accent:#cf99c3;
+      --accent-ink:#dbaed0;
+      --accent-wash:#2a1f29;
+      --signal:#6ec7b1;
+      --signal-wash:#152622;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#151219;
+    --card:#1d1a24;
+    --ink:#f3eff5;
+    --body:#c6c0cd;
+    --muted:#8f8899;
+    --rule:#2c2733;
+    --rule-strong:#3d3648;
+    --accent:#cf99c3;
+    --accent-ink:#dbaed0;
+    --accent-wash:#2a1f29;
+    --signal:#6ec7b1;
+    --signal-wash:#152622;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,56px);}
+  a{color:var(--accent-ink);}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent-ink);margin:0;
+  }
+  h2{
+    font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin:0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,9vw,104px) 0 clamp(36px,5vw,56px);}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(2.9rem,8vw,5.4rem);line-height:.98;letter-spacing:-.025em;
+    color:var(--ink);margin:14px 0 0;text-wrap:balance;
+  }
+  .lede{
+    font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;
+    color:var(--body);max-width:34ch;margin:22px 0 0;text-wrap:balance;
+  }
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:end;}
+  @media (max-width:820px){.hero-grid{grid-template-columns:1fr;align-items:start;}}
+
+  /* record block — the ERP "form view" nod */
+  .record{border-top:1px solid var(--rule-strong);}
+  .record div{
+    display:grid;grid-template-columns:8.5rem 1fr;gap:10px 18px;
+    padding:9px 0;border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:12.5px;
+  }
+  .record dt{color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-size:11px;padding-top:2px;}
+  .record dd{margin:0;color:var(--ink);}
+  .record dd a{text-decoration:none;border-bottom:1px solid var(--rule-strong);}
+  .record dd a:hover{border-bottom-color:var(--accent);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none;}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+    color:var(--accent-ink);background:var(--accent-wash);
+    padding:5px 11px;border-radius:999px;
+  }
+
+  /* ---------- section frame ---------- */
+  section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--rule);}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap;}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px;max-width:44ch;}
+
+  /* ---------- work ---------- */
+  .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;}
+  .card{
+    background:var(--card);border:1px solid var(--rule);border-radius:10px;
+    padding:22px 22px 20px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card h3{
+    font-family:var(--serif);font-size:1.32rem;font-weight:600;line-height:1.2;
+    color:var(--ink);margin:0;letter-spacing:-.01em;
+  }
+  .card p{margin:0;font-size:14.5px;}
+  .meta{
+    font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:auto;padding-top:10px;
+    border-top:1px solid var(--rule);
+  }
+  .meta .live{color:var(--signal);background:var(--signal-wash);padding:2px 8px;border-radius:999px;}
+
+  /* ---------- experience ---------- */
+  .roles{display:flex;flex-direction:column;gap:2px;}
+  .role{
+    display:grid;grid-template-columns:11rem 1fr;gap:6px 26px;
+    padding:20px 0;border-bottom:1px solid var(--rule);
+  }
+  .role:first-child{border-top:1px solid var(--rule);}
+  @media (max-width:700px){.role{grid-template-columns:1fr;}}
+  .role-when{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+    font-variant-numeric:tabular-nums;padding-top:5px;
+  }
+  .role h3{font-family:var(--serif);font-size:1.28rem;font-weight:600;color:var(--ink);margin:0 0 2px;letter-spacing:-.01em;}
+  .role h3 em{font-style:normal;font-family:var(--sans);font-size:.86rem;font-weight:450;color:var(--muted);}
+  .role p{margin:6px 0 0;font-size:14.8px;max-width:62ch;}
+
+  /* ---------- stack ---------- */
+  .stack{display:grid;grid-template-columns:9.5rem 1fr;gap:14px 26px;margin:0;}
+  @media (max-width:640px){.stack{grid-template-columns:1fr;gap:4px 0;}.stack dd{margin-bottom:14px;}}
+  .stack dt{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent-ink);padding-top:4px;
+  }
+  .stack dd{margin:0;font-size:15px;color:var(--body);}
+
+  /* ---------- contact ---------- */
+  .contact{padding-bottom:clamp(56px,9vw,96px);}
+  .contact h2 + p{
+    font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.25;
+    color:var(--ink);margin:16px 0 26px;max-width:24ch;text-wrap:balance;
+  }
+  .links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0;}
+  .links a{
+    display:inline-block;font-family:var(--mono);font-size:13px;text-decoration:none;
+    color:var(--ink);border:1px solid var(--rule-strong);border-radius:999px;
+    padding:9px 18px;transition:border-color .18s ease,color .18s ease,background .18s ease;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-wash);}
+  footer{
+    border-top:1px solid var(--rule);padding:22px 0 40px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  }
+
+  .rise{opacity:0;transform:translateY(10px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards;}
+  .rise:nth-child(2){animation-delay:.08s;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="rise">
+        <p class="eyebrow">Senior Odoo Developer · Bangkok</p>
+        <h1>Khant Moe Oo</h1>
+        <p class="lede">I build ERP systems that fit the business, not the other way round — Odoo 15 to 19, plus the mobile apps and payment terminals hanging off them.</p>
+        <ul class="chips">
+          <li class="chip">Python / ORM</li>
+          <li class="chip">OWL &amp; JS</li>
+          <li class="chip">PostgreSQL</li>
+          <li class="chip">Flutter</li>
+          <li class="chip">REST / JSON-RPC</li>
+        </ul>
+      </div>
+      <dl class="record rise">
+        <div><dt>Experience</dt><dd>4+ years</dd></div>
+        <div><dt>Versions</dt><dd>Odoo 10 → 19, CE &amp; EE</dd></div>
+        <div><dt>Based in</dt><dd>Bangkok, Thailand</dd></div>
+        <div><dt>Status</dt><dd>Open to senior Odoo roles</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:mon928879@gmail.com">mon928879@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/khant-moe-oo-50363324b">khant-moe-oo</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section>
+      <div class="sec-head">
+        <h2>Selected work</h2>
+        <p>Four projects that cover most of what I do: retail floors, HR at scale, money moving, and the plumbing behind it.</p>
+      </div>
+      <div class="work">
+        <article class="card">
+          <h3>POS &amp; Inventory</h3>
+          <p>A Point of Sale build on Odoo 17 with payment gateway integration, rewards and promotions, and a membership system — running against live inventory across multiple outlets.</p>
+          <p class="meta"><span class="live">In production</span><span>Odoo 17</span><span>POS · Inventory</span><span>OWL</span></p>
+        </article>
+
+        <article class="card">
+          <h3>HR &amp; Attendance Platform</h3>
+          <p>Odoo backend plus a mobile app for GPS-based check-in, leave requests and overtime approvals, serving 250+ employees with the approval chain modelled in Odoo.</p>
+          <p class="meta"><span class="live">In production</span><span>Odoo + Flutter</span><span>HR · Payroll</span><span>250+ users</span></p>
+        </article>
+
+        <article class="card">
+          <h3>Payment Terminal Integration</h3>
+          <p>Ingenico and Verifone terminals wired into Odoo and into a Flutter application — card flows, status reconciliation and receipt printing on thermal hardware.</p>
+          <p class="meta"><span>Ingenico</span><span>Verifone</span><span>JSON-RPC</span><span>Thermal printers</span></p>
+        </article>
+
+        <article class="card">
+          <h3>Queued Notification Service</h3>
+          <p>Server-side Odoo notifications and FCM push, triggered by sale-order and stock-picking events, sorted and dispatched through a queue so bursts never block the worker.</p>
+          <p class="meta"><span>Automated actions</span><span>FCM</span><span>Queue</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Where I have worked</h2>
+        <p>Migrations, custom modules and team leadership — mostly remote, mostly senior.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <p class="role-when">May 2026 — Aug 2026</p>
+          <div>
+            <h3>SCG Legacy Co., Ltd. <em>Senior Odoo Developer · Remote</em></h3>
+            <p>Migrated a live project from Odoo 16 Community to Odoo 19 Enterprise, built Sales and Purchase modules with multi-step approvals, and integrated the Odoo server with the client's JasperReports server.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-when">Jan 2026 — May 2026</p>
+          <div>
+            <h3>Carandx <em>Senior Odoo Developer · Remote</em></h3>
+            <p>Sales, Purchase and Inventory modules with computed KPIs, approval workflows and smart-button navigation. Built the server-side notification and FCM push layer, automated sale-order and stock-picking flows, and ran deployments on Ubuntu/AWS EC2 and Odoo.sh.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-when">Jan 2023 — Present</p>
+          <div>
+            <h3>7thcomputing Co., Ltd. <em>Senior Odoo Developer · Remote</em></h3>
+            <p>Lead a team of three across Odoo and mobile delivery for HRMS, manufacturing, retail and services clients — architecture, code review and releases. Migrated projects from Odoo 15 to 19 with staged testing that took post-migration defects to near zero, integrated Ingenico and Verifone terminals, and shipped Flutter apps for HRMS, DMS and e-commerce to Google Play and the App Store.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-when">Jan 2022 — Jan 2023</p>
+          <div>
+            <h3>Infinite Business Solution Myanmar <em>Junior Software Developer · Yangon</em></h3>
+            <p>Odoo customizations and QWeb reports to client specification, CSV/XLSX data-migration scripts, and support through functional testing and UAT.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Stack</h2>
+        <p>What I reach for, and what I have kept running in production.</p>
+      </div>
+      <dl class="stack">
+        <dt>Odoo</dt>
+        <dd>Custom modules, ORM &amp; inheritance patterns, computed / related / stored fields, QWeb and PDF reports, OWL components and JS widgets, server &amp; automated actions, ACL and record rules, multi-company, version migration v10 → v19.</dd>
+        <dt>Functional</dt>
+        <dd>Sales, Purchase, Inventory / WMS, Accounting, HR &amp; Payroll, Point of Sale, Manufacturing (MRP), Project, CRM, eCommerce.</dd>
+        <dt>Languages</dt>
+        <dd>Python, JavaScript (OWL, ES6), Dart / Flutter, SQL, XML, HTML5, CSS / SCSS.</dd>
+        <dt>Integration</dt>
+        <dd>REST, JSON-RPC, XML-RPC, webhooks, payment gateways, thermal and label printers, third-party ERPs.</dd>
+        <dt>Data &amp; Ops</dt>
+        <dd>PostgreSQL — query optimization, indexing, pg_dump/restore, diagnosing locks and bloat. Git (GitHub / Bitbucket), Odoo.sh, Ubuntu on AWS EC2.</dd>
+        <dt>Education</dt>
+        <dd>B.C.Sc., University of Computer Studies, Yangon. English, Burmese (native).</dd>
+      </dl>
+    </section>
+
+    <section class="contact">
+      <h2>Get in touch</h2>
+      <p>Happy to talk through a migration, an integration, or an ERP that has outgrown its spreadsheets.</p>
+      <ul class="links">
+        <li><a href="cv.html">View CV</a></li>
+        <li><a href="mailto:mon928879@gmail.com">mon928879@gmail.com</a></li>
+        <li><a href="tel:+66619943577">+66 6 1994 3577</a></li>
+        <li><a href="https://linkedin.com/in/khant-moe-oo-50363324b">LinkedIn</a></li>
+      </ul>
+    </section>
+
+    <footer>Khant Moe Oo · Senior Odoo Developer · Bangkok, Thailand</footer>
+  </div>
+</main>
+</body>
+</html>
