@@ -129,8 +129,62 @@
   .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;}
   .card{
     background:var(--card);border:1px solid var(--rule);border-radius:10px;
-    padding:22px 22px 20px;box-shadow:var(--shadow);
-    display:flex;flex-direction:column;gap:10px;
+    box-shadow:var(--shadow);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card-body{padding:18px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+
+  /* screenshot windows — click opens the lightbox */
+  .shot{
+    display:block;padding:0;border:0;background:var(--accent-wash);
+    cursor:zoom-in;overflow:hidden;
+  }
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;}
+  .shot.lead{width:100%;aspect-ratio:16/9;border-bottom:1px solid var(--rule);}
+  .shot.lead img{transition:transform .45s cubic-bezier(.2,.7,.3,1);}
+  .card:hover .shot.lead img{transform:scale(1.03);}
+  .shot.fit img{object-fit:contain;object-position:center;}
+  .shot.fit{background:#fff;}
+  .thumbs{display:flex;gap:6px;}
+  .thumbs .shot{
+    width:66px;height:44px;border:1px solid var(--rule);border-radius:4px;flex:none;
+  }
+  .thumbs .shot:hover{border-color:var(--accent);}
+  .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){.card:hover .shot.lead img{transform:none;}}
+
+  /* lightbox */
+  .lb{
+    position:fixed;inset:0;z-index:50;display:none;
+    background:rgba(12,9,16,.92);padding:clamp(16px,4vw,48px);
+    align-items:center;justify-content:center;
+  }
+  .lb[open]{display:flex;}
+  .lb figure{margin:0;display:flex;flex-direction:column;gap:12px;max-width:100%;max-height:100%;}
+  .lb img{
+    max-width:100%;max-height:78vh;object-fit:contain;
+    border-radius:6px;background:#fff;box-shadow:0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .lb figcaption{
+    font-family:var(--mono);font-size:12.5px;line-height:1.5;color:#e6dfe9;
+    text-align:center;max-width:70ch;margin:0 auto;
+  }
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;
+    cursor:pointer;display:grid;place-items:center;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.18);}
+  .lb-prev{left:clamp(8px,2vw,24px);}
+  .lb-next{right:clamp(8px,2vw,24px);}
+  .lb-close{
+    position:absolute;top:clamp(8px,2vw,24px);right:clamp(8px,2vw,24px);
+    transform:none;font-size:18px;
+  }
+  .lb-count{
+    position:absolute;bottom:clamp(10px,2.5vw,28px);left:0;right:0;text-align:center;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.55);
   }
   .card h3{
     font-family:var(--serif);font-size:1.32rem;font-weight:600;line-height:1.2;
@@ -227,28 +281,53 @@
         <p>Four projects that cover most of what I do: retail floors, HR at scale, money moving, and the plumbing behind it.</p>
       </div>
       <div class="work">
-        <article class="card">
-          <h3>POS &amp; Inventory</h3>
-          <p>A Point of Sale build on Odoo 17 with payment gateway integration, rewards and promotions, and a membership system — running against live inventory across multiple outlets.</p>
-          <p class="meta"><span class="live">In production</span><span>Odoo 17</span><span>POS · Inventory</span><span>OWL</span></p>
+        <article class="card" data-group="pos">
+          <button type="button" class="shot lead" data-src="assets/pos-products.webp" data-cap="Odoo 17 POS — category tabs, product tiles and the numeric pad, with the order building on the left."><img src="assets/pos-products.webp" alt="Odoo 17 Point of Sale product grid" loading="lazy"></button>
+          <div class="card-body">
+            <div class="thumbs"><button type="button" class="shot" data-src="assets/pos-order-type.webp" data-cap="Order type selector — dine in or take away, with a table number captured for dine-in orders."><img src="assets/pos-order-type.webp" alt="POS order type dialog" loading="lazy"></button><button type="button" class="shot" data-src="assets/pos-payment.webp" data-cap="Payment screen — MMK, bank terminal, point redemption, gift card, delivery partner and coupon methods, with member card info on the right."><img src="assets/pos-payment.webp" alt="POS payment screen" loading="lazy"></button></div>
+            <h3>POS &amp; Inventory</h3>
+            <p>A Point of Sale build on Odoo 17 with payment gateway integration, rewards and promotions, a membership system and dine-in / take-away order types — running against live inventory across multiple outlets.</p>
+            <p class="meta"><span class="live">In production</span><span>Odoo 17</span><span>POS · Inventory</span><span>OWL</span></p>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>HR &amp; Attendance Platform</h3>
-          <p>Odoo backend plus a mobile app for GPS-based check-in, leave requests and overtime approvals, serving 250+ employees with the approval chain modelled in Odoo.</p>
-          <p class="meta"><span class="live">In production</span><span>Odoo + Flutter</span><span>HR · Payroll</span><span>250+ users</span></p>
+        <article class="card" data-group="pay">
+          <button type="button" class="shot lead" data-src="assets/pos-terminal.webp" data-cap="Terminal picker built into the POS — Verifone, Verifone X990 or Ingenico, chosen per till."><img src="assets/pos-terminal.webp" alt="Select POS payment terminal dialog" loading="lazy"></button>
+          <div class="card-body">
+            <div class="thumbs"><button type="button" class="shot" data-src="assets/pos-card-scan.webp" data-cap="Member identification at the till — card swipe or QR scan, both feeding the same customer record."><img src="assets/pos-card-scan.webp" alt="Card and QR code scan dialog" loading="lazy"></button><button type="button" class="shot" data-src="assets/pos-terminal-send.webp" data-cap="A payment request sent to the terminal, held in a pending state until the device reports back."><img src="assets/pos-terminal-send.webp" alt="Payment request pending on terminal" loading="lazy"></button></div>
+            <h3>Payment Terminal Integration</h3>
+            <p>Ingenico and Verifone terminals selectable from the POS itself — card and QR scanning, a pending-request state while the terminal waits, status reconciliation and receipt printing on thermal hardware.</p>
+            <p class="meta"><span>Ingenico</span><span>Verifone X990</span><span>JSON-RPC</span><span>Thermal printers</span></p>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>Payment Terminal Integration</h3>
-          <p>Ingenico and Verifone terminals wired into Odoo and into a Flutter application — card flows, status reconciliation and receipt printing on thermal hardware.</p>
-          <p class="meta"><span>Ingenico</span><span>Verifone</span><span>JSON-RPC</span><span>Thermal printers</span></p>
+        <article class="card" data-group="hr">
+          <button type="button" class="shot lead fit" data-src="assets/hr-ght.webp" data-cap="GHT HR on Google Play — login, home with leave and attendance shortcuts, HR reports and profile settings."><img src="assets/hr-ght.webp" alt="GHT HR app listing on Google Play" loading="lazy"></button>
+          <div class="card-body">
+            <div class="thumbs"><button type="button" class="shot fit" data-src="assets/hr-victory.webp" data-cap="Victory HR on Google Play — attendance, off-site duty requests, attendance history, overtime, shift swap and amendments."><img src="assets/hr-victory.webp" alt="Victory HR app listing on Google Play" loading="lazy"></button></div>
+            <h3>HR &amp; Attendance Platform</h3>
+            <p>Odoo backend plus Flutter apps for GPS-based check-in, leave requests, overtime and payslips — two of them live on Google Play, serving 250+ employees with the approval chain modelled in Odoo.</p>
+            <p class="meta"><span class="live">On Google Play</span><span>Odoo + Flutter</span><span>HR · Payroll</span><span>250+ users</span></p>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>Queued Notification Service</h3>
-          <p>Server-side Odoo notifications and FCM push, triggered by sale-order and stock-picking events, sorted and dispatched through a queue so bursts never block the worker.</p>
-          <p class="meta"><span>Automated actions</span><span>FCM</span><span>Queue</span></p>
+        <article class="card" data-group="queue">
+          <button type="button" class="shot lead" data-src="assets/notify-pipeline.webp" data-cap="The logistics pipeline the notifications ride on — each stage groups its pickings, and the stage-duration timer turns red once the SLA is breached. Client data is masked."><img src="assets/notify-pipeline.webp" alt="Odoo logistics status pipeline with stage duration timers" loading="lazy"></button>
+          <div class="card-body">
+            <div class="thumbs"><button type="button" class="shot fit" data-src="assets/notify-push.webp" data-cap="Escalation in three steps — the task offer, an unaccepted warning, then the recorded penalty, each queued and pushed to the device. Client data is masked."><img src="assets/notify-push.webp" alt="Stacked escalating notifications in Odoo" loading="lazy"></button></div>
+            <h3>Queued Notification Service</h3>
+            <p>Server-side Odoo notifications and FCM push, triggered by sale-order and stock-picking events. Each logistics stage carries its own SLA timer, and the queue sorts and dispatches escalating alerts so bursts never block the worker.</p>
+            <p class="meta"><span>Automated actions</span><span>FCM</span><span>Queue</span><span>SLA timers</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-group="dms">
+          <button type="button" class="shot lead fit" data-src="assets/dms-dashboard.webp" data-cap="DMS app dashboard — sell, stock and asset actions for field reps, backed by Odoo. User data is masked."><img src="assets/dms-dashboard.webp" alt="Distribution management app dashboard" loading="lazy"></button>
+          <div class="card-body">
+            <h3>Distribution Management</h3>
+            <p>A field-sales mobile app on top of Odoo — direct sale invoices, pre-sale orders, route plans, stock requests and stock exchanges, with offline capture that syncs back to the ERP when the rep is in range.</p>
+            <p class="meta"><span>Odoo + Flutter</span><span>Field sales</span><span>Offline sync</span></p>
+          </div>
         </article>
       </div>
     </section>
@@ -327,6 +406,68 @@
 
     <footer>Khant Moe Oo · Senior Odoo Developer · Bangkok, Thailand</footer>
   </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Close">&#10005;</button>
+    <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Previous">&#8249;</button>
+    <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Next">&#8250;</button>
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <p class="lb-count" id="lb-count"></p>
+  </div>
+
+  <script>
+  (function () {
+    var lb = document.getElementById('lb');
+    var img = document.getElementById('lb-img');
+    var cap = document.getElementById('lb-cap');
+    var count = document.getElementById('lb-count');
+    var shots = [], i = 0, opener = null;
+
+    function show(n) {
+      i = (n + shots.length) % shots.length;
+      var b = shots[i];
+      img.src = b.dataset.src;
+      img.alt = b.querySelector('img').alt;
+      cap.textContent = b.dataset.cap;
+      count.textContent = shots.length > 1 ? (i + 1) + ' / ' + shots.length : '';
+    }
+    function open(btn) {
+      var card = btn.closest('[data-group]');
+      shots = Array.prototype.slice.call(card.querySelectorAll('.shot'));
+      opener = btn;
+      show(shots.indexOf(btn));
+      lb.setAttribute('open', '');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      lb.removeAttribute('open');
+      document.body.style.overflow = '';
+      if (opener) { opener.focus(); opener = null; }
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.shot');
+      if (btn) { open(btn); return; }
+      var act = e.target.closest('[data-lb]');
+      if (act) {
+        if (act.dataset.lb === 'close') close();
+        if (act.dataset.lb === 'prev') show(i - 1);
+        if (act.dataset.lb === 'next') show(i + 1);
+        return;
+      }
+      if (e.target === lb) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.hasAttribute('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  })();
+  </script>
 </main>
 </body>
 </html>
